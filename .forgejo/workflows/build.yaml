@@ -15,6 +15,10 @@ jobs:
           nix develop --command bash -c "golangci-lint cache clean"
           nix develop --command bash -c "golangci-lint run"
 
+      - name: Security
+        run: |
+          nix develop --command bash -c "make security"
+
       - name: Test
         run: |
           nix develop --command bash -c "go test -v -race -shuffle on ./..."

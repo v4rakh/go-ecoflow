@@ -1,0 +1,4 @@
+security:
+	govulncheck ./...
+
+.PHONY: security

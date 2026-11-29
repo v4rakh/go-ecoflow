@@ -22,8 +22,9 @@
               gcc
               git-cliff
               gnumake
-              go
+              go_1_26
               golangci-lint
+              govulncheck
             ];
           };
         };
