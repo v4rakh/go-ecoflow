@@ -5,20 +5,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         name: Checkout
-
-      - name: Build
-        run: |
-          nix develop --command bash -c "go build -v ./..."
-
-      - name: Checkstyle
-        run: |
-          nix develop --command bash -c "golangci-lint cache clean"
-          nix develop --command bash -c "golangci-lint run"
-
-      - name: Security
-        run: |
-          nix develop --command bash -c "make security"
-
-      - name: Test
-        run: |
-          nix develop --command bash -c "go test -v -race -shuffle on ./..."
+      - uses: ./.forgejo/actions/native-build
+        name: Native - build
+      - uses: ./.forgejo/actions/native-security
+        name: Native - security
+      - uses: ./.forgejo/actions/native-test
+        name: Native - test

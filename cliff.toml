@@ -38,7 +38,7 @@ postprocessors = [
 # render body even when there are no releases to process
 # render_always = true
 # output file path
-#output = "CHANGELOG.md"
+output = "CHANGELOG.md"
 
 [git]
 # parse the commits based on https://www.conventionalcommits.org
@@ -53,14 +53,17 @@ commit_preprocessors = [
 ]
 # regex for parsing and grouping commits
 commit_parsers = [
-    { message = "^chore\\(deps.*\\)", group = "<!-- 3 -->🧪 Dependencies" },
-    { message = "^feat\\(deps.*\\)", group = "<!-- 3 -->🧪 Dependencies" },
-    { message = "^feat\\(deps.*\\)!", group = "<!-- 3 -->🧪 Dependencies" },
-    { message = "^fix\\(deps.*\\)", group = "<!-- 3 -->🧪 Dependencies" },
+    { message = "^release", skip = true },
+    { message = "^chore\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
+    { message = "^feat\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
+    { message = "^feat\\(deps.*\\)!", group = "<!-- 2 -->🧪 Dependencies" },
+    { message = "^fix\\(deps.*\\)", group = "<!-- 2 -->🧪 Dependencies" },
     { message = "^feat", group = "<!-- 0 -->🚀 Features" },
     { message = "^fix", group = "<!-- 1 -->🐛 Bug Fixes" },
-    { message = "^refactor", group = "<!-- 2 -->🚜 Refactor" },
-    { message = "^chore|^ci", group = "<!-- 7 -->⚙️ Miscellaneous Tasks" },
+    { message = "^chore|^ci", group = "<!-- 3 -->⚙️ Miscellaneous Tasks" },
+    { message = "^misc", group = "<!-- 3 -->⚙️ Miscellaneous Tasks" },
+    { message = "^refactor", group = "<!-- 4 -->🚜 Refactor" },
+    { message = "^doc|^docs", group = "<!-- 5 -->📚 Documentation" },
     { message = "^.", skip = true },
 ]
 # filter out the commits that are not matched by commit parsers
