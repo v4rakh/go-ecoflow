@@ -13,7 +13,21 @@ Other repositories are mirrors and pull requests, issues, and planning are manag
 
 ## Releases
 
-Releases are done by simply setting a git tag prefixed with `v` on `main` branch.
+`VERSION` always holds the version of the next release. On every push, the
+[version guard](https://git.myservermanager.com/msm/forgejo-actions-version-guard) requires it to be the next patch
+after the last tag, unless the commits since then call for more: a `feat` needs the next minor version, a breaking
+change the next major version. An MR that adds the first `feat` or breaking change since the last release raises the
+version itself with `versync bump minor` or `versync bump major` in `nix develop`.
+
+The `release.yaml` workflow releases `main` through
+[auto-release](https://git.myservermanager.com/msm/forgejo-actions-auto-release):
+
+- every Monday at 04:00 UTC, if the pipeline passed on the latest commit of `main`, never a major version
+- when run by hand on `main`, majors included. It does not check the pipeline, so start it only on a green `main`
+
+It releases only if there are commits since the last tag that would appear in the changelog. It tags the current commit
+with the version from `VERSION`, prefixed with `v`, raises the file to the next patch in a `release: prepare next cycle`
+commit and pushes both. The same run then publishes a Forgejo release with the changelog from `git-cliff`.
 
 ## Pulling in upstream
 
